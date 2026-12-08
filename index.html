@@ -234,7 +234,7 @@ textarea.m-field { min-height: 112px; resize: vertical; }
   #hero .hero__period { position: relative; background: transparent; }
   #hero .hero__stage { left: 0; top: auto; bottom: 0; }
 }
-@media (prefers-reduced-motion: no-preference) {
+
   #hero .hero__mask { animation: hero-mask .95s linear backwards; }
   #hero .hero__glyphs { animation: hero-rise .95s cubic-bezier(.16, .84, .24, 1) backwards; }
   #hero .hero__stage { transform-origin: 50% 50%; animation: hero-swell 1.1s cubic-bezier(.2, .9, .25, 1.12) backwards; }
@@ -250,7 +250,7 @@ textarea.m-field { min-height: 112px; resize: vertical; }
   @keyframes hero-lift { from { transform: translateY(26px); } }
   @keyframes hero-turn { to { transform: rotate(360deg); } }
   @keyframes hero-orbit { to { transform: rotate(360deg); } }
-}
+
 }
 </style>
 <style data-8b-part="section:statement">
@@ -460,11 +460,11 @@ textarea.m-field { min-height: 112px; resize: vertical; }
   #footer .footer__grid { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 2fr); }
   #footer .footer__news { grid-column: auto; }
 }
-@media (prefers-reduced-motion: no-preference) {
+
   #footer .footer__img { animation: footer-turn 46s linear infinite; }
   #footer.is-offscreen .footer__img { animation-play-state: paused; }
   @keyframes footer-turn { to { transform: rotate(360deg); } }
-}
+
 }
 </style>
 <style data-8b-part="motion">
@@ -523,14 +523,14 @@ textarea.m-field { min-height: 112px; resize: vertical; }
 </style>
 <style data-8b-part="scene:work">
 @layer scenes {
-@media (prefers-reduced-motion: no-preference) {
+
   [data-8b-live] #work { height: calc(100svh + var(--run, 0px)); }
   [data-8b-live] #work .work__stage { position: sticky; top: 0; height: 100svh; min-height: 560px; padding-top: clamp(84px, 13svh, 120px); padding-bottom: clamp(24px, 5svh, 48px); grid-template-rows: auto minmax(0, 1fr); overflow: clip; }
   [data-8b-live] #work .work__window { display: flex; align-items: center; min-height: 0; transform-origin: 0 50%; }
   [data-8b-live] #work .work__track { display: flex; gap: clamp(14px, 1.6vw, 24px); width: max-content; height: min(100%, 64svh); }
   [data-8b-live] #work .case { width: auto; height: 100%; aspect-ratio: 4 / 5; flex: none; }
   @media (min-width: 700px) { [data-8b-live] #work .case { aspect-ratio: 16 / 10.5; } }
-}
+
 }
 @layer scenes {
 [data-8b-live] #work { view-timeline: --work-t1 block; view-timeline-inset: 0; }
@@ -550,14 +550,14 @@ textarea.m-field { min-height: 112px; resize: vertical; }
 </style>
 <style data-8b-part="scene:again">
 @layer scenes {
-@media (prefers-reduced-motion: no-preference) {
+
   [data-8b-live] #again { height: calc(100svh + var(--spin, 0px)); }
   [data-8b-live] #again .again__stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: clip; padding-top: clamp(84px, 13svh, 120px); }
   [data-8b-live] #again .again__swing { position: absolute; left: 50%; top: calc(var(--arc-top) + var(--radius)); width: 0; height: 0; margin: 0; }
   [data-8b-live] #again .again__wheel { position: absolute; left: 0; top: 0; display: block; width: 0; height: 0; }
   [data-8b-live] #again .partner { position: absolute; left: 0; top: 0; width: 0; height: 0; rotate: calc(var(--i) * var(--step)); }
   [data-8b-live] #again .partner__card { position: absolute; left: calc(var(--card) / -2); top: calc(var(--radius) * -1); width: var(--card); }
-}
+
 }
 @layer scenes {
 [data-8b-live] #again { view-timeline: --again-t1 block; view-timeline-inset: 0; }
@@ -573,9 +573,9 @@ textarea.m-field { min-height: 112px; resize: vertical; }
 </style>
 <style data-8b-part="scene:capabilities">
 @layer scenes {
-@media (prefers-reduced-motion: no-preference) {
+
   [data-8b-live] #capabilities .service { position: sticky; top: calc(clamp(80px, 12svh, 108px) + var(--i) * 14px); transform-origin: 50% 0; }
-}
+
 }
 @layer scenes {
 [data-8b-live] #capabilities .capabilities__deck > .service { --i: calc(0 + var(--i) * 1); }
@@ -635,11 +635,11 @@ textarea.m-field { min-height: 112px; resize: vertical; }
 </style>
 <style data-8b-part="scene:journal">
 @layer scenes {
-@media (prefers-reduced-motion: no-preference) {
+
   [data-8b-live] #journal .journal__frame { position: sticky; z-index: 1; top: 80px; }
   [data-8b-live] #journal .journal__shot:first-child { z-index: auto; }
   @media (min-width: 900px) { [data-8b-live] #journal .journal__frame { top: calc(50svh - min(30svh, 22vw)); max-height: 60svh; } }
-}
+
 }
 @layer scenes {
 [data-8b-live] #journal { timeline-scope: --journal-t2, --journal-t3, --journal-t4; }
@@ -683,7 +683,8 @@ textarea.m-field { min-height: 112px; resize: vertical; }
 }
 </style>
 <script data-8b-part="motion-gate">
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
+// Site-owner preference: enable motion regardless of the device motion setting.
+if (CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
 </script>
 </head>
 <body class="m-text">
